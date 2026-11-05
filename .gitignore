@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+tests/last-*.json
+evals/results/
+*.db-journal
+node_modules/
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Logs
+*.log
+
+# Generated test fixtures (rebuilt from *.sql and *.workbook.json by tests/fixtures/build_fixtures.py)
+tests/fixtures/*.db
+tests/fixtures/*.xlsx
+evals/fixtures/*.db
+*.tmp.xlsx
+*.db.tmp
+
+# Generated demo dashboard (python tools/build_demo_dashboard.py)
+examples/
