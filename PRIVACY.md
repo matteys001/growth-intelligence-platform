@@ -42,4 +42,4 @@ The plugin is designed for business use and is not directed at children.
 Changes to this policy are published in this repository with a new effective date. The version history is visible in the repository's commit log.
 
 ## 9. Contact
-Questions: open an issue at https://github.com/mattey2026/growth-intelligence-platform/issues
+Questions: open an issue at https://github.com/matteys001/growth-intelligence-platform/issues
