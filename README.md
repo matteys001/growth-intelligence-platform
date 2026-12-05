@@ -232,6 +232,15 @@ sequenceDiagram
 
 ---
 
+## 📦 Two editions
+
+| Edition | Folder | For | What it contains |
+|:--|:--|:--|:--|
+| **Directory Edition** | [`directory-edition/`](directory-edition) | The Claude plugin directory (Claude Code, Cowork and the Claude apps) | Skills, commands and agents as instructions only; calculations run in Claude's own code tool. Meets the directory's rules for publishers that are not a Verified organization: no bundled scripts, under 500 KiB |
+| **Full edition** | repository root | Teams that install from their own marketplace in Claude Code | Everything in the Directory Edition, plus 54 deterministic engines, the agent registry, the dashboard renderer and 488 automated tests |
+
+The Directory Edition is **generated** from the full edition: never edit `directory-edition/` by hand. Run `python tools/build_directory_edition.py`, then `python tools/check_directory_edition.py`, which checks every directory rule and must report no findings.
+
 ## 💻 Quick start
 
 ### Set up for development
