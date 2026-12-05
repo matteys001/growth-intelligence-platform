@@ -150,6 +150,26 @@ if total > 500 * 1024:
 if len(files) > 512:
     add("more than 512 files", ED, str(len(files)))
 
+# .gitattributes files that apply to the plugin (in it or in any folder above it, up to the repository root):
+# every rule that sets line endings (text, eol, crlf) must say eol=lf on its own line
+d = ED
+while True:
+    ga = os.path.join(d, ".gitattributes")
+    if os.path.exists(ga):
+        for n, line in enumerate(open(ga, encoding="utf-8").read().splitlines(), 1):
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            attrs = s.split()[1:]
+            sets_eol = any(a in ("text", "crlf", "-crlf") or a.startswith(("text=", "eol=", "crlf=")) for a in attrs)
+            if sets_eol and "eol=lf" not in attrs:
+                add("line-ending rule without eol=lf in .gitattributes", ga, f"line {n}: {s}")
+            if any(a.startswith(("filter", "export-ignore", "export-subst")) for a in attrs):
+                add(".gitattributes rule that rewrites or hides files", ga, f"line {n}: {s}")
+    if os.path.exists(os.path.join(d, ".git")) or os.path.dirname(d) == d:
+        break
+    d = os.path.dirname(d)
+
 # README and license
 readme = os.path.join(ED, "README.md")
 if not os.path.exists(readme):
