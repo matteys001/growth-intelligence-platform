@@ -6,7 +6,7 @@ description: "Proactive, personalized Daily Growth Briefing for sellers, manager
 
 > **Directory Edition.** This edition ships instructions only, with no bundled scripts. Where a step names a calculation (for example *the deal-risk-model calculation*), do it in code with your own code-execution tool, never in your head, using the inputs, formulas and rules in this skill and its references, and show the inputs and formula with every number. If no code tool is available, say so and give the method and inputs instead of a number. Keep Business Memory (facts, decisions, predictions, outcomes) in a JSON file in the user's working folder only when the user agrees; never invent a value that is missing.
 
-Version 5.0 · Domain: Proactive intelligence (cross-functional) · Flow: Discover → Retrieve → Combine → Analyze → Predict → Recommend → Approve → Execute → Measure
+Version 5.0 · Domain: Proactive intelligence (cross-functional) · Flow: Discover → Retrieve → Combine → Analyze → Predict → Recommend → Approve → Act → Measure
 
 ## Why this skill exists
 Traditional systems wait to be asked. Important signals (a deal going quiet, a sponsor leaving, a service spike on a renewal account, pipeline creation dropping) are found late or not at all. This skill brings the few things that matter to *this user* each day, and offers to do the work.

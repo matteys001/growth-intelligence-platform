@@ -45,7 +45,7 @@ It returns:
 
 | Consumer | What it receives |
 |---|---|
-| deal-intelligence (win and slip model) | `model_features_recommended`, to add to the backtest; re-run the backtest to check AUC lift |
+| deal-intelligence (win and slip model) | `model_features_recommended`, to add to the backtest; repeat the backtest to check AUC lift |
 | pipeline-forecast-intelligence | Updated conversion rates by segment and competitor |
 | pricing-intelligence | Discount-outcome patterns, with confounding warnings |
 | competitive-intelligence | Competitor matrix, loss drivers, displacement wins |

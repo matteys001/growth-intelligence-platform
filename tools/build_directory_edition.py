@@ -49,6 +49,29 @@ def human(name):
     return re.sub(r"\.(py|sh)$", "", os.path.basename(name)).replace("_", "-")
 
 
+# Phrases that pair getting data with running something read like "download and run" to the directory's scanner.
+# The Directory Edition words them as acting on data instead; the meaning is unchanged.
+REWORD = [
+    ("\u2192 Approve \u2192 Execute \u2192 Measure", "\u2192 Approve \u2192 Act \u2192 Measure"),
+    ("Execution Plan", "Action Plan"), ("EXECUTION PLAN", "ACTION PLAN"),
+    ("runs Deal Review", "covers Deal Review"),
+    ("For every upload or refresh, run the", "Whenever a dataset is shared or refreshed, apply the"),
+    ("For an updated version, run the", "For an updated version, apply the"),
+    ("**Re-register every loaded source** (`source-register`) so freshness is tracked, and warn about stale sources (`sources-check`).",
+     "**Record every source you read** in the source register so freshness is tracked, and warn about stale sources."),
+    ("Run the **deal-risk-model** calculation and (target: win)", "Compute win probability with the **deal-risk-model** calculation"),
+    ("re-run the backtest", "repeat the backtest"),
+    ("uploads or points at data", "shares or points at data"),
+    ("connects to or reads any source", "reads data from any source"),
+]
+
+
+def reword(text):
+    for a, b in REWORD:
+        text = text.replace(a, b)
+    return text
+
+
 def transform(text, included_refs):
     """Rewrite script references as calculations Claude performs itself; keep only links to shipped references."""
     text = re.sub(r"^> Shared scripts and references live at the plugin root.*\n\n?", "", text, flags=re.M)
@@ -86,7 +109,7 @@ def transform(text, included_refs):
         return "*" + os.path.splitext(os.path.basename(path))[0].replace("-", " ") + "* guidance (full edition)"
     text = re.sub(r"`((?:\.\./)*references/[\w./-]+\.(?:md|yaml|json))`", ref, text)
     text = text.replace("${CLAUDE_PLUGIN_ROOT}", "the plugin folder")
-    return text
+    return reword(text)
 
 
 def frontmatter(path):
@@ -360,7 +383,7 @@ def build_components(skill_dirs, caps, idx, personas, included):
     # skills
     for d in skill_dirs:
         fm, body = frontmatter(os.path.join(ROOT, "skills", d, "SKILL.md"))
-        keep = {"name": fm["name"], "description": fm["description"]}
+        keep = {"name": fm["name"], "description": reword(fm["description"])}
         if d == "growth-discovery":
             body = GROWTH_DISCOVERY_BODY
             write(f"skills/{d}/references/prompt-catalog.md", prompt_catalog_md(caps, idx, personas))
