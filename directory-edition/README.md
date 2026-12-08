@@ -31,6 +31,6 @@ Meetings, Decisions, Dashboards and Operations.
 
 ## Full edition
 A larger edition with deterministic engines and automated tests is maintained in the
-[repository](https://github.com/matteys001/growth-intelligence-platform) for teams that install plugins from their own marketplace.
+`full-edition` branch of this [repository](https://github.com/matteys001/growth-intelligence-platform/tree/full-edition) for teams that install plugins from their own marketplace.
 
 License: Proprietary. © Sumit Mattey.

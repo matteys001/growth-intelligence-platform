@@ -26,7 +26,7 @@ In VS Code: **Terminal → Run Task → "Test: all suites"**.
 |---|---|
 | Starter prompts or slash commands | Edit `tools/catalog/catalog_data.py`, run `python tools/catalog/regenerate.py`, then `python tests/run_prompts.py`. Never hand-edit the generated YAML, `commands/*.md`, or the "Starter prompts" sections in SKILL.md files |
 | An agent | Edit `registry/manifests/<agent>.yaml`, then run `python scripts/registry.py . build`. `agents/*.md` files are generated |
-| The Directory Edition | Never edit `directory-edition/` by hand. After changing skills, agents, commands or prompts, run `python tools/build_directory_edition.py`, then `python tools/check_directory_edition.py` (needs Claude Code installed); it must report no findings before you push |
+| The Directory Edition (the `main` branch) | Never edit it by hand. Work on the `full-edition` branch; after changing skills, agents, commands or prompts, run `python tools/build_directory_edition.py --root-layout --out=<folder>`, then `python tools/check_directory_edition.py <folder>` (needs Claude Code installed). It must report no findings. Then replace the `main` branch's contents with that folder |
 | The demo dashboard | `python tools/build_demo_dashboard.py`, then open `examples/enterprise-growth-command-center.html` |
 
 ## Install as a Claude Code plugin

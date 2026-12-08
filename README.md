@@ -234,12 +234,14 @@ sequenceDiagram
 
 ## 📦 Two editions
 
-| Edition | Folder | For | What it contains |
+| Edition | Where | For | What it contains |
 |:--|:--|:--|:--|
-| **Directory Edition** | [`directory-edition/`](directory-edition) | The Claude plugin directory (Claude Code, Cowork and the Claude apps) | Skills, commands and agents as instructions only; calculations run in Claude's own code tool. Meets the directory's rules for publishers that are not a Verified organization: no bundled scripts, under 500 KiB |
-| **Full edition** | repository root | Teams that install from their own marketplace in Claude Code | Everything in the Directory Edition, plus 54 deterministic engines, the agent registry, the dashboard renderer and 488 automated tests |
+| **Directory Edition** | the `main` branch (also `directory-edition/` here) | The Claude plugin directory (Claude Code, Cowork and the Claude apps) | Skills, commands and agents as instructions only; calculations run in Claude's own code tool. Meets the directory's rules for publishers that are not a Verified organization: no bundled scripts, under 500 KiB, under 512 files |
+| **Full edition** | this `full-edition` branch | Teams that install from their own marketplace in Claude Code | Everything in the Directory Edition, plus 54 deterministic engines, the agent registry, the dashboard renderer and 488 automated tests |
 
-The Directory Edition is **generated** from the full edition: never edit `directory-edition/` by hand. Run `python tools/build_directory_edition.py`, then `python tools/check_directory_edition.py`, which checks every directory rule and must report no findings.
+The Directory Edition is **generated** from this branch: never edit it by hand. To update `main`:
+1. Here, run `python tools/build_directory_edition.py --root-layout --out=<folder>` and `python tools/check_directory_edition.py <folder>`; the check must report no findings.
+2. Replace the contents of the `main` branch with that folder, commit and push.
 
 ## 💻 Quick start
 

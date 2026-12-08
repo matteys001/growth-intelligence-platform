@@ -21,9 +21,14 @@ import shutil
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "directory-edition")
+# Layout: by default the edition is written to directory-edition/ in this branch. With --root-layout it is built for
+# the root of the main branch (main holds only the Directory Edition; this full platform lives on the full-edition branch).
+import sys
+ROOT_LAYOUT = "--root-layout" in sys.argv
+OUT = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--out=")), os.path.join(ROOT, "directory-edition"))
 REPO_URL = "https://github.com/matteys001/growth-intelligence-platform"
-EDITION_URL = REPO_URL + "/blob/main/directory-edition"
+EDITION_URL = REPO_URL + ("/blob/main" if ROOT_LAYOUT else "/blob/main/directory-edition")
+FULL_URL = REPO_URL + "/tree/full-edition"
 BUDGET = 470 * 1024          # directory limit is 500 KiB of non-image files; keep headroom for future edits
 EXCLUDE_SKILLS = {"platform-admin"}          # administers the script registry and traces, which this edition does not ship
 EXCLUDE_COMMANDS = {"admin"}
@@ -302,7 +307,7 @@ Meetings, Decisions, Dashboards and Operations.
 
 ## Full edition
 A larger edition with deterministic engines and automated tests is maintained in the
-[repository]({repo}) for teams that install plugins from their own marketplace.
+`full-edition` branch of this [repository]({repo}) for teams that install plugins from their own marketplace.
 
 License: Proprietary. © Sumit Mattey.
 """
@@ -417,7 +422,7 @@ def build_components(skill_dirs, caps, idx, personas, included):
     shutil.copy2(os.path.join(ROOT, ".claude-plugin", "icon.png"), os.path.join(OUT, ".claude-plugin", "icon.png"))
     n_cmd = len(glob.glob(os.path.join(OUT, "commands", "*.md")))
     write("README.md", README.format(skills=len(skill_dirs), commands=n_cmd,
-                                     agents=len(glob.glob(os.path.join(ROOT, "agents", "*.md"))), repo=REPO_URL))
+                                     agents=len(glob.glob(os.path.join(ROOT, "agents", "*.md"))), repo=FULL_URL))
     priv = open(os.path.join(ROOT, "PRIVACY.md"), encoding="utf-8").read()
     priv = re.sub(r"\| \*\*Business Memory:\*\*.*?\|.*?\|.*?\|.*?\|", "| **Business Memory:** facts, analyses, decisions and "
                   "outcomes, only if you agree to keep them | A file in your working folder | So the platform can tell you what "
@@ -427,7 +432,7 @@ def build_components(skill_dirs, caps, idx, personas, included):
     priv = re.sub(r"The plugin declares three connectors in `\.mcp\.json`", "The plugin declares three connectors in its manifest", priv)
     write("PRIVACY.md", priv)
     shutil.copy2(os.path.join(ROOT, "TERMS.md"), os.path.join(OUT, "TERMS.md"))
-    t = open(os.path.join(OUT, "TERMS.md"), encoding="utf-8").read().replace("/blob/main/PRIVACY.md", "/blob/main/directory-edition/PRIVACY.md")
+    t = open(os.path.join(OUT, "TERMS.md"), encoding="utf-8").read().replace("/blob/main/PRIVACY.md", EDITION_URL + "/PRIVACY.md").replace(REPO_URL + REPO_URL, REPO_URL)
     write("TERMS.md", t)
 
 
