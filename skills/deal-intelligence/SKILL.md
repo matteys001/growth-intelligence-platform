@@ -1,12 +1,12 @@
 ---
 name: "deal-intelligence"
-description: "Complete deal intelligence for a single opportunity or a set of deals — runs Deal Review, Deal Strategy, Close Plan and Execution Plan end to end. Assesses deal health, win probability and slippage (backtested model), velocity and stage progression vs peers, stakeholder coverage and champion strength, decision and paper process, competition, commercial and procurement risk, close-date risk and missing information, then produces a dated close plan and next-best actions. CRM-agnostic. Also runs batch pipeline audits and slip prediction across many deals (absorbing deal-risk-intelligence) and applies win/loss learning. Use whenever someone asks \"audit my pipeline\", \"which deals will slip\", \"which commits can I defend\", to \"review this deal\", \"how do we win or close this deal\", \"build a close plan\", \"deal health\", \"what's missing on this opportunity\", \"prep my deal review\", \"is this deal going to close this quarter\", or brings a stuck, large, competitive or at-risk opportunity."
+description: "Complete deal intelligence for a single opportunity or a set of deals — covers Deal Review, Deal Strategy, Close Plan and Action Plan end to end. Assesses deal health, win probability and slippage (backtested model), velocity and stage progression vs peers, stakeholder coverage and champion strength, decision and paper process, competition, commercial and procurement risk, close-date risk and missing information, then produces a dated close plan and next-best actions. CRM-agnostic. Also runs batch pipeline audits and slip prediction across many deals (absorbing deal-risk-intelligence) and applies win/loss learning. Use whenever someone asks \"audit my pipeline\", \"which deals will slip\", \"which commits can I defend\", to \"review this deal\", \"how do we win or close this deal\", \"build a close plan\", \"deal health\", \"what's missing on this opportunity\", \"prep my deal review\", \"is this deal going to close this quarter\", or brings a stuck, large, competitive or at-risk opportunity."
 ---
 # Deal Intelligence
 
 > **Directory Edition.** This edition ships instructions only, with no bundled scripts. Where a step names a calculation (for example *the deal-risk-model calculation*), do it in code with your own code-execution tool, never in your head, using the inputs, formulas and rules in this skill and its references, and show the inputs and formula with every number. If no code tool is available, say so and give the method and inputs instead of a number. Keep Business Memory (facts, decisions, predictions, outcomes) in a JSON file in the user's working folder only when the user agrees; never invent a value that is missing.
 
-Version 5.0 · Domain: Sales · Consolidates `deal-risk-intelligence` and `deal-strategy-win-plan` (both retired; their methods are in *deal risk method* guidance (full edition) and *deal strategy method* guidance (full edition)) · Flow: Deal Review → Deal Strategy → Close Plan → Execution Plan
+Version 5.0 · Domain: Sales · Consolidates `deal-risk-intelligence` and `deal-strategy-win-plan` (both retired; their methods are in *deal risk method* guidance (full edition) and *deal strategy method* guidance (full edition)) · Flow: Deal Review → Deal Strategy → Close Plan → Action Plan
 
 ## Why this skill exists
 Deal reviews usually interrogate the seller rather than the evidence, and close plans are generic checklists. This skill orchestrates the plugin's deal components into one evidence-based pass: what is true, what is likely, what will decide the deal, and a dated plan to close it, with every action prepared for approval.
@@ -46,7 +46,7 @@ Build a **deal health panel**; every item cites its evidence:
 | Missing information | Which unknowns matter most, ranked by their effect on the prediction |
 
 ### 2. Predict
-Run the **deal-risk-model** calculation and (target: win) (or take them from a recent `deal_risk`). Present prediction cards with the band, confidence, drivers, assumptions, and limitations.
+Compute win probability with the **deal-risk-model** calculation (or take them from a recent `deal_risk`). Present prediction cards with the band, confidence, drivers, assumptions, and limitations.
 - **Cycle-time estimate**: empirical quantiles of the remaining time for deals from this stage in this segment (30 or more comparable deals; otherwise marked Low confidence).
 - **Close-date feasibility**: the sum of remaining step durations (historical medians) vs the days until the close date. If the steps don't fit, show the evidenced close date.
 - A prediction is never a fact. If the model contradicts strong evidence (for example, the order form is already in legal), the evidence wins in the recommendation, and both are shown.
@@ -69,7 +69,7 @@ Work backward from an **evidenced** close date:
 
 Steps typically include: business case approved, technical validation, security review, legal review, procurement onboarding, pricing approval (internal deal desk), executive sign-off, signature, PO. Mark steps the buyer has not confirmed as **assumed**, and include confirming them as the next action. Offer a **mutual action plan draft** the seller can share with the buyer. The customer-facing version excludes internal risks and stance labels.
 
-### 5. Execution Plan (Action)
+### 5. Action Plan (Action)
 List the next 10–14 days of actions: action, owner, due date, target stakeholder, expected effect (linked driver), approval needed. Prepare, for approval:
 - tasks;
 - meeting request drafts;
@@ -95,7 +95,7 @@ VERDICT: <health label> · slip <p, band, conf> · win <p, band, conf> · eviden
 2. PREDICTIONS: cards (slip, win, cycle time, close-date feasibility)
 3. DEAL STRATEGY: deciding factors · competitive plan · objections → responses · walk-away test
 4. CLOSE PLAN: backward-scheduled steps (evidenced / assumed / missing)
-5. EXECUTION PLAN: 14-day actions + prepared items pending approval
+5. ACTION PLAN: 14-day actions + prepared items pending approval
 COVERAGE · AUDIT · LEDGER
 ```
 
@@ -110,7 +110,7 @@ COVERAGE · AUDIT · LEDGER
 
 ## v5.0 enhancements
 - **Batch and pipeline audit mode** (formerly deal-risk-intelligence): "audit my pipeline", "which deals will slip", "which commits can I defend". Run the deal-risk method across the scope and rank by revenue at risk × actionability. Emit the `deal_risk` contract (unchanged) for `pipeline-forecast-intelligence` and `daily-growth-briefing`.
-- **Learning loop**: add the `model_features_recommended` from `win-loss-intelligence` to the model's features and re-run the backtest. Adopt a new feature only if AUC improves. After close, record the outcome and completed actions, which feeds win/loss.
+- **Learning loop**: add the `model_features_recommended` from `win-loss-intelligence` to the model's features and repeat the backtest. Adopt a new feature only if AUC improves. After close, record the outcome and completed actions, which feeds win/loss.
 - **Pricing**: when discount is part of the strategy, run `pricing-intelligence` (deal pricing mode) and use its robustness verdict.
 - **Signals**: emit `deal_slip_risk_up`, `close_date_pushed`, and `budget_available` to the twin and the orchestrator.
 

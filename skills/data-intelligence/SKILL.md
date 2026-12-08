@@ -1,12 +1,12 @@
 ---
 name: "data-intelligence"
-description: "Universal data intelligence for growth and revenue data — connects to or reads any source (CRM, ERP, ITSM, warehouse, SQL, APIs, Excel, CSV, Google Sheets, PDFs), discovers schema, infers business meaning, maps fields to canonical entities (account, contact, opportunity, case, invoice, subscription, product, project, vendor, employee) with confidence, resolves identities across systems, detects duplicates, stale records and conflicting values, profiles quality, and then answers business questions with KPIs, trends, variance, drivers, forecasts and recommendations. Also handles CRM hygiene with approval-gated fixes. Use whenever a user uploads or points at data and says \"analyze this\", \"analyze my pipeline\", \"what's in this file\", \"clean up our CRM data\", \"find duplicates\", \"reconcile CRM and ERP\", \"is our data reliable\", or asks any business question of a dataset."
+description: "Universal data intelligence for growth and revenue data — reads data from any source (CRM, ERP, ITSM, warehouse, SQL, APIs, Excel, CSV, Google Sheets, PDFs), discovers schema, infers business meaning, maps fields to canonical entities (account, contact, opportunity, case, invoice, subscription, product, project, vendor, employee) with confidence, resolves identities across systems, detects duplicates, stale records and conflicting values, profiles quality, and then answers business questions with KPIs, trends, variance, drivers, forecasts and recommendations. Also handles CRM hygiene with approval-gated fixes. Use whenever a user shares or points at data and says \"analyze this\", \"analyze my pipeline\", \"what's in this file\", \"clean up our CRM data\", \"find duplicates\", \"reconcile CRM and ERP\", \"is our data reliable\", or asks any business question of a dataset."
 ---
 # Data Intelligence
 
 > **Directory Edition.** This edition ships instructions only, with no bundled scripts. Where a step names a calculation (for example *the deal-risk-model calculation*), do it in code with your own code-execution tool, never in your head, using the inputs, formulas and rules in this skill and its references, and show the inputs and formula with every number. If no code tool is available, say so and give the method and inputs instead of a number. Keep Business Memory (facts, decisions, predictions, outcomes) in a JSON file in the user's working folder only when the user agrees; never invent a value that is missing.
 
-Version 5.0 · Domain: Foundation (all functions) · Flow: Discover → Retrieve → Combine → Analyze → Predict → Recommend → Approve → Execute → Measure
+Version 5.0 · Domain: Foundation (all functions) · Flow: Discover → Retrieve → Combine → Analyze → Predict → Recommend → Approve → Act → Measure
 
 ## Why this skill exists
 Every growth decision depends on data that is fragmented across systems, named differently in each one, duplicated, stale, and sometimes contradictory. Users should be able to hand over a spreadsheet or connect several systems and get the same intelligence either way, without any data modelling. This skill is the platform's foundation: it makes data **understood, mapped, trustworthy, and traceable**, and then answers the question.
@@ -116,9 +116,9 @@ This skill follows `../../references/intelligence-loop.md`:
 Use the **memory-graph** calculation, and follow guardrails v6 (§17 memory governance, §18 routing transparency, §19 decisions in force).
 
 **Dataset recognition and data-source memory (v6).**
-- For every upload or refresh, run the **delta-engine** calculation. It tells you whether this is a new dataset, an updated version of a known one, or one whose schema changed.
-- For an updated version, run the **delta-engine** calculation and re-analyse only the changed sheets. The re-analysis map names the affected skills.
-- **Re-register every loaded source** (`source-register`) so freshness is tracked, and warn about stale sources (`sources-check`).
+- Whenever a dataset is shared or refreshed, apply the **delta-engine** calculation. It tells you whether this is a new dataset, an updated version of a known one, or one whose schema changed.
+- For an updated version, apply the **delta-engine** calculation and re-analyse only the changed sheets. The re-analysis map names the affected skills.
+- **Record every source you read** in the source register so freshness is tracked, and warn about stale sources.
 
 ## V7: agents and control plane
 - **Used by:** `data-intelligence-agent`.
