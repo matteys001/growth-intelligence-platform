@@ -46,7 +46,7 @@ for d, dirs, fs in os.walk(ED):
     for name in dirs:
         if name in ("node_modules", ".claude", "bin", "hooks", "egress", "output-styles") or (name == ".claude-plugin" and d != ED):
             add("restricted folder", os.path.join(d, name))
-    files += [os.path.join(d, f) for f in fs]
+    files += [os.path.join(d, f) for f in fs if f != ".git"]   # a worktree's .git pointer file is never published
 
 seen_lower = {}
 total = 0
