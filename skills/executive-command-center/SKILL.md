@@ -14,7 +14,7 @@ Dashboards usually show current numbers with no memory and no reasoning. An exec
 Before the first run in a session, read *adaptive kpi library* guidance (full edition), `../../references/intelligence-loop.md`, and *memory model* guidance (full edition).
 
 ## Workflow
-1. **Context.** Load the Business Context Profile from memory (or run `business-context-discovery`).
+1. **Context.** Read the Business Context Profile from memory (or use `business-context-discovery` to build it).
 2. **Memory and delta.** Load the previous command-center snapshot (`kpis_prev.json` and the last summary) from memory, and run the delta check against the data (the **delta-engine** calculation). If nothing material changed since the last review, say so and show the previous view with a "no material change" banner. Do not recompute it.
 3. **KPIs.** Run the **kpi-engine** calculation. It computes only supported KPIs and lists the unsupported ones with the input each needs. Benchmarks come from `market-intelligence` (cited); targets only from the user or an approved plan.
 4. **Forecast.** Take the forecast from `pipeline-forecast-intelligence` (B2B) or the **ts-forecast** calculation (period totals). Show the **previous forecast** from memory and explain what moved it.

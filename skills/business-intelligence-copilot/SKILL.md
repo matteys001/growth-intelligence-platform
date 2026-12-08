@@ -9,7 +9,7 @@ description: "Natural-language business intelligence across all connected system
 Version 5.0 · Platform capability (P0) · Flow: Descriptive → Diagnostic → Predictive → Prescriptive
 
 ## Why this skill exists
-Leaders ask *why* questions, but dashboards only answer *what*. Answering "why is APAC behind plan?" usually takes an analyst days of pulling data from five systems. This skill runs the investigation itself: locate the gap, test the drivers, check other functions, and return an evidence-backed explanation with a recommended response. Deterministic analytics do the finding; Claude does the investigating and explaining.
+Leaders ask *why* questions, but dashboards only answer *what*. Answering "why is APAC behind plan?" usually takes an analyst days of gathering data from five systems. This skill carries out the investigation itself: locate the gap, test the drivers, check other functions, and return an evidence-backed explanation with a recommended response. Deterministic analytics do the finding; Claude does the investigating and explaining.
 
 Before the first run in a session, read `../../references/enterprise-guardrails.md`, `../../references/analytics-methods.md`, *semantic model* guidance (full edition), and *orchestration* guidance (full edition).
 

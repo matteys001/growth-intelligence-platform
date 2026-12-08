@@ -39,7 +39,7 @@ Before the first run in a session, read `../../references/enterprise-guardrails.
 
 ## Workflow
 1. **Discover**: determine the user's scope and the authorized sources. Anything unavailable becomes a coverage note.
-2. **Retrieve and detect**: run the monitors incrementally for changes since the last briefing. Reuse fresh contract outputs rather than recomputing.
+2. **Detect changes**: check each monitor for changes since the last briefing. Reuse fresh contract outputs rather than recomputing.
 3. **Structure the signals**: for each one, record the headline, why it matters, value at stake, days to impact, confidence, novelty, evidence, the source skill, the recommended action, what Claude can do, and whether approval is required.
 4. **Rank**: the **signal-ranker** calculation. Score = value × urgency × confidence × novelty × role relevance. One item per entity.
 5. **Compose**: for each top item, answer **What changed → Why it matters → What is likely** (a prediction card in brief) → **What to do** → **What Claude can do now**, for example: "Draft re-engagement email to CFO (needs your approval)", "Build close plan", "Prepare QBR brief".

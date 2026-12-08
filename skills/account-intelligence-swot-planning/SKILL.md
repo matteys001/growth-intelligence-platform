@@ -55,7 +55,7 @@ Follow `connect-protocol.md`. Discover and authorize each source separately:
 - Warehouse
 - Web
 
-Resolve the account's identity across systems and record the match confidence. If `customer-digital-twin` has run recently, reuse its `account_360` output instead of retrieving again. **Access to one system never implies access to another.**
+Resolve the account's identity across systems and record the match confidence. If `customer-digital-twin` produced an `account_360` recently, reuse that output instead of reading the sources again. **Access to one system never implies access to another.**
 
 ### 2. Understand: account intelligence (Data → Metric)
 Build the 360-degree view across these areas:
