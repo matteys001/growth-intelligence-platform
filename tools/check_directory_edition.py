@@ -42,6 +42,7 @@ def add(rule, path, detail=""):
 
 files = []
 for d, dirs, fs in os.walk(ED):
+    dirs[:] = [x for x in dirs if x != ".git"]          # Git's own folder is never published
     for name in dirs:
         if name in ("node_modules", ".claude", "bin", "hooks", "egress", "output-styles") or (name == ".claude-plugin" and d != ED):
             add("restricted folder", os.path.join(d, name))
