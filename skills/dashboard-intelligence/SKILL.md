@@ -1,12 +1,10 @@
 ---
-name: dashboard-intelligence
-description: Dashboard Intelligence — decides what dashboard experience a user needs and produces a renderer-independent Dashboard Contract (schemas/dashboard.schema.json) — dashboard selection and composition, persona-adapted KPIs and visualizations, insights, anomalies, trends, cross-domain signals, drill-down paths, evidence, recommended actions, scenarios, comparisons, filters and state — with every number computed in code (T0) and nothing fabricated. Use when someone asks to "show my dashboard", "build a command center", "executive view", "account dashboard", "open the Sanofi dashboard", or when a dashboard needs data refreshed. Rendering is done by artifact-dashboard-intelligence.
+name: "dashboard-intelligence"
+description: "Dashboard Intelligence — decides what dashboard experience a user needs and produces a renderer-independent Dashboard Contract (schemas/dashboard.schema.json) — dashboard selection and composition, persona-adapted KPIs and visualizations, insights, anomalies, trends, cross-domain signals, drill-down paths, evidence, recommended actions, scenarios, comparisons, filters and state — with every number computed in code (T0) and nothing fabricated. Use when someone asks to \"show my dashboard\", \"build a command center\", \"executive view\", \"account dashboard\", \"open the Sanofi dashboard\", or when a dashboard needs data refreshed. Rendering is done by artifact-dashboard-intelligence."
 ---
-
-> Shared scripts and references live at the plugin root: `../../scripts/` and `../../references/` from this skill's folder.
-
-
 # Dashboard Intelligence
+
+> **Directory Edition.** This edition ships instructions only, with no bundled scripts. Where a step names a calculation (for example *the deal-risk-model calculation*), do it in code with your own code-execution tool, never in your head, using the inputs, formulas and rules in this skill and its references, and show the inputs and formula with every number. If no code tool is available, say so and give the method and inputs instead of a number. Keep Business Memory (facts, decisions, predictions, outcomes) in a JSON file in the user's working folder only when the user agrees; never invent a value that is missing.
 
 Version 7.2 · Used by the **dashboard-intelligence-agent** and the Business Orchestrator (`dashboard` intent)
 
@@ -14,22 +12,22 @@ Version 7.2 · Used by the **dashboard-intelligence-agent** and the Business Orc
 
 ## Pipeline
 1. **Provider → bundle.**
-   - `../../scripts/demo_provider.py`: demo inputs, run through the real V7.1 engines.
-   - `../../scripts/production_provider.py`: Business Memory, CRM export, billing, P&L, operations, and filings.
+   - the **demo-provider** calculation: demo inputs, run through the real V7.1 engines.
+   - the **production-provider** calculation: Business Memory, CRM export, billing, P&L, operations, and filings.
 
    Both emit the same bundle. The production provider lists its `data_gaps` and never fills them.
-2. **Builder → contract (T0).** `../../scripts/dashboard_builder.py --bundle b.json --persona <p> --role <r> --out contract.json --validate`
-3. **Render.** `../../scripts/render_dashboard.py --contract contract.json --out dashboard.html`, then publish it as an artifact.
+2. **Builder → contract (T0).** the **dashboard-builder** calculation
+3. **Render.** the **render-dashboard** calculation, then publish it as an artifact.
 
 ## What this skill defines
 | Capability | Where it is defined |
 |---|---|
 | **Dashboard selection** | The request maps to the Enterprise Growth Command Center (scope: account, portfolio or enterprise) and to the view that answers it (`queries[].ui_target`) |
 | **Composition** | `layout.views`: widgets per tab; `pack()` makes every row sum to 12 columns |
-| **KPI selection** | Persona KPI order (`references/personas.yaml`), limited to KPIs whose inputs exist |
+| **KPI selection** | Persona KPI order (*personas* guidance (full edition)), limited to KPIs whose inputs exist |
 | **Visualization selection** | Widget type per question: trend → line; value × probability → bubble radar; likelihood × impact → risk matrix; margin change → bridge; chronology → timeline; mix → bars; category × time → heatmap |
 | **Persona adaptation** | Nine personas (Investor, CEO, CFO, COO, CRO, Growth Ops, Sales Head, Sales Director, AE). One contract carries `persona_layouts`; switching persona changes presentation only, never data access |
-| **Metric definitions** | `references/metric-definitions.md` |
+| **Metric definitions** | *metric definitions* guidance (full edition) |
 | **Insights and anomalies** | Trend-adjusted anomaly rule; four-quarter margin trend; cross-domain patterns P1–P5 as HYPOTHESIS |
 | **Trend interpretation** | Direction and material change are computed; the narrative states only computed facts, each with evidence |
 | **Cross-domain intelligence** | Uses the outputs of the financial, marketing, competitive-thread, correlator and delta engines |
@@ -40,8 +38,8 @@ Version 7.2 · Used by the **dashboard-intelligence-agent** and the Business Orc
 | **Scenario analysis** | `scenarios[]`: MODELED, with baseline, assumptions, scenario, delta and variants |
 | **Filtering and cross-filtering** | `filters[]` plus facets on every object. KPIs carry precomputed `by_facet` values |
 | **Comparison** | `comparisons{}`: eight modes, each only when its data exists; the rest are listed in `comparisons_unavailable` |
-| **Dashboard state** | `state_defaults` in the contract; per-viewer state in browser storage; server-side state via `../../scripts/dashboard_state.py` (tenant-bound) |
-| **Design system rules** | `references/dashboard-design-system.md` |
+| **Dashboard state** | `state_defaults` in the contract; per-viewer state in browser storage; server-side state via the **dashboard-state** calculation (tenant-bound) |
+| **Design system rules** | *dashboard design system* guidance (full edition) |
 
 ## Rules
 - **Never fabricate.** Absent inputs produce "Not available", with what they need. Zero means zero, never unknown.
@@ -50,7 +48,7 @@ Version 7.2 · Used by the **dashboard-intelligence-agent** and the Business Orc
 - **Demo labelling.** In demo mode every demo record says `DEMO DATA — NOT REAL CUSTOMER DATA`. Only cited public figures are real.
 
 ## Escalation and failure
-- The builder validates the contract against the schema (`--validate`); a contract that fails validation is not rendered.
+- The builder validates the contract against the schema ((validate)); a contract that fails validation is not rendered.
 - Missing sections appear as explicit empty states.
 - The dashboard agent works at T2. It escalates to T3 for strategic synthesis, and to T4 only for high-value executive synthesis.
 

@@ -10,13 +10,12 @@ This policy explains what the Growth Intelligence Platform plugin ("the plugin")
 ## 2. Data the plugin stores on your device
 | Data | Where | Purpose | How to delete |
 |:--|:--|:--|:--|
-| **Business Memory:** facts, analyses, decisions, competitive threads, dashboard views you save | SQLite files in your working folder, where Claude runs | So the platform can tell you what changed and learn from outcomes | Delete the memory file (for example `growth_memory.db`) |
-| **Traces:** a record of each request's steps, for auditing | Local JSON files in your working folder | Auditability and troubleshooting | Delete the trace files |
+| **Business Memory:** facts, analyses, decisions and outcomes, only if you agree to keep them | A file in your working folder | So the platform can tell you what changed and learn from outcomes | Delete the file |
 
-Memory files are bound to one tenant; another tenant is refused access. They stay on your device unless you move or share them.
+They stay on your device unless you move or share them.
 
 ## 3. Connectors (optional, under your control)
-The plugin declares three connectors in `.mcp.json`: **Gmail**, **Google Calendar** and **Google Drive**, using Google's official MCP endpoints.
+The plugin declares three connectors in its manifest: **Gmail**, **Google Calendar** and **Google Drive**, using Google's official MCP endpoints.
 - They work only after **you** sign in to Google and grant access.
 - They are used only when a request needs them, for example meeting preparation or a daily briefing.
 - Data exchanged with Google is governed by your Google account terms and [Google's Privacy Policy](https://policies.google.com/privacy).

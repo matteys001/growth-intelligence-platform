@@ -1,19 +1,17 @@
 ---
-name: financial-intelligence
-description: Financial Intelligence — analyzes an account's or the business's financials (revenue, growth, margins, EBITDA, cash flow, capex, debt, cash, working capital, DSO, business-unit and geographic performance, investment, M&A, restructuring, cost pressure, technology investment), computing every metric deterministically in code with source, date and confidence, never fabricating missing values, and translating financial signals into commercial implications. Use for "show me the financial story", "how is this company doing financially", "margin trend", "can they fund this", "what do their results mean for us", or when an account plan, opportunity or decision needs financial evidence.
+name: "financial-intelligence"
+description: "Financial Intelligence — analyzes an account's or the business's financials (revenue, growth, margins, EBITDA, cash flow, capex, debt, cash, working capital, DSO, business-unit and geographic performance, investment, M&A, restructuring, cost pressure, technology investment), computing every metric deterministically in code with source, date and confidence, never fabricating missing values, and translating financial signals into commercial implications. Use for \"show me the financial story\", \"how is this company doing financially\", \"margin trend\", \"can they fund this\", \"what do their results mean for us\", or when an account plan, opportunity or decision needs financial evidence."
 ---
-
-> Shared scripts and references live at the plugin root: `../../scripts/` and `../../references/` from this skill's folder.
-
-
 # Financial Intelligence
+
+> **Directory Edition.** This edition ships instructions only, with no bundled scripts. Where a step names a calculation (for example *the deal-risk-model calculation*), do it in code with your own code-execution tool, never in your head, using the inputs, formulas and rules in this skill and its references, and show the inputs and formula with every number. If no code tool is available, say so and give the method and inputs instead of a number. Keep Business Memory (facts, decisions, predictions, outcomes) in a JSON file in the user's working folder only when the user agrees; never invent a value that is missing.
 
 Version 7.1 · Used by the **financial-intelligence-agent** (and account, opportunity, orchestrator, and decision flows)
 
 ## Operating instructions
 1. **Collect sourced facts.** Use public filings and results releases (Research agent: WebSearch/WebFetch, cited) or internal finance data. Write them as long-format facts, each with `source`, `source_date`, and `basis` (reported / non_gaap / secondary / estimate).
 2. **Compute (T0; never in the LLM):**
-   `python ../../scripts/financial_intel.py --facts f.json [--events e.json] --model <B2B|B2C|B2B2C> [--public] --memory-db <db> --out fi.json`
+   the **financial-intel** calculation
 3. **Interpret (T2; T3 for strategic implications).** Tell the financial story from `metrics`, `trends`, `material_changes`, and `signals`. Present `commercial_implications` as **hypotheses**.
 4. **Hand off.** Pass the output to `growth-signal-orchestrator` (patterns P2 and P3), `growth-opportunity-discovery`, `account-intelligence-swot-planning` (section 2), and `decision-intelligence`.
 
@@ -50,8 +48,8 @@ margin_pressure / margin_expansion (≥1pp) · revenue_decline · growth_acceler
 - Implication confidence is signal confidence × 0.7, because an implication is an inference.
 
 ## Evidence and sensitivity
-- Every number traces to a source fact or a stated formula. `evidence_validator.py claims` rejects financial values that are not in the source facts.
-- Data is tagged `public_financials` (with `--public`) or `financial_confidential`. The policy gate requires `financial_data` access plus the `financial_confidential` clearance for non-public financials.
+- Every number traces to a source fact or a stated formula. the **evidence-validator** calculation rejects financial values that are not in the source facts.
+- Data is tagged `public_financials` (with (public)) or `financial_confidential`. The policy gate requires `financial_data` access plus the `financial_confidential` clearance for non-public financials.
 
 ## Memory behavior
 Persists `FinancialMetric` (per period and metric, with formula and sensitivity) and `FinancialSignal`, both queryable by account and time.

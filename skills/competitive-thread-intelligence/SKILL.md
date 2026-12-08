@@ -1,12 +1,10 @@
 ---
-name: competitive-thread-intelligence
-description: Competitive Thread Intelligence — maintains persistent CompetitiveThreads in Business Memory so competitor signals about the same account and competitor form one evolving story (chronology, velocity, acceleration or weakening, counter-evidence, resolution) linked to opportunities, stakeholders, campaigns, financial, relationship and market signals, with a predicted next event, recommended actions and recorded outcome. Use for "where are competitors gaining ground", "what is Competitor X doing in this account", "is this competitive threat getting worse", "update the competitive picture", or whenever a new competitor signal arrives.
+name: "competitive-thread-intelligence"
+description: "Competitive Thread Intelligence — maintains persistent CompetitiveThreads in Business Memory so competitor signals about the same account and competitor form one evolving story (chronology, velocity, acceleration or weakening, counter-evidence, resolution) linked to opportunities, stakeholders, campaigns, financial, relationship and market signals, with a predicted next event, recommended actions and recorded outcome. Use for \"where are competitors gaining ground\", \"what is Competitor X doing in this account\", \"is this competitive threat getting worse\", \"update the competitive picture\", or whenever a new competitor signal arrives."
 ---
-
-> Shared scripts and references live at the plugin root: `../../scripts/` and `../../references/` from this skill's folder.
-
-
 # Competitive Thread Intelligence
+
+> **Directory Edition.** This edition ships instructions only, with no bundled scripts. Where a step names a calculation (for example *the deal-risk-model calculation*), do it in code with your own code-execution tool, never in your head, using the inputs, formulas and rules in this skill and its references, and show the inputs and formula with every number. If no code tool is available, say so and give the method and inputs instead of a number. Keep Business Memory (facts, decisions, predictions, outcomes) in a JSON file in the user's working folder only when the user agrees; never invent a value that is missing.
 
 Version 7.1 · Used by the **competitive-thread-agent** (and the deal, account, and orchestrator flows)
 
@@ -17,12 +15,12 @@ Stored in the memory file (tables `competitive_threads` and `thread_signals`), t
 
 ## Operating instructions
 1. **For every new competitor signal:**
-   `python ../../scripts/competitive_threads.py <db> ingest signals.json [--asof DATE]`
+   the **competitive-threads** calculation
    This runs: signal → memory lookup → thread matching (same tenant + account + competitor + compatible family, within 180 days) → update or create → recompute (velocity, momentum, confidence, risk, prediction, actions) → persist (the thread plus `CompetitiveEvent` and `CompetitiveHypothesis` objects).
-2. **Link context:** `competitive_threads.py <db> link <thread> --opportunity O --stakeholder C --campaign M --financial-signal F --relationship-signal R --market-signal S`.
+2. **Link context:** the **competitive-threads** calculation.
 3. **Read:** `get <thread>` · `query --account A | --competitor C | --opportunity O | --status S | --since D` · `snapshot --account A` (for the twin and delta).
 4. **Close:** `outcome <thread> --outcome won|lost|competitor_exited|no_decision --date D --evidence "…"`. This stores a `CompetitiveOutcome` and the prediction made at close, for learning.
-5. **Validate** the agent's interpretation with `evidence_validator.py claims` (unsupported competitor claims are rejected).
+5. **Validate** the agent's interpretation with the **evidence-validator** calculation (unsupported competitor claims are rejected).
 
 ## Signal kinds and polarity
 | Polarity | Kinds |

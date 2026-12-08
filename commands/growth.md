@@ -1,13 +1,8 @@
 ---
-description: "Growth Intelligence: what would you like to do? Start here."
-argument-hint: "[request or account]"
+description: "Growth Intelligence front door: what would you like to do?"
 ---
-Growth Intelligence · **What would you like to do?**
+Show the front door from the **growth-discovery** skill: "What would you like to do?", six prompts for the user's role and account, then Explore capabilities.
 
 Request: $ARGUMENTS
 
-If the request above is empty or only names an account, show the front door: run the plugin's
-`scripts/prompt_engine.py home` (add `--account <name>` and `--persona <persona>` when known). Present "What would you like
-to do?" with the six prompts, then "Explore capabilities" with its categories, in business language only. Run the prompt the
-user picks through the business-orchestrator skill. Otherwise, handle the request with the business-orchestrator skill exactly
-as if it had been typed.
+If a request is given, handle it with the **business-orchestrator** skill exactly as if it had been typed.

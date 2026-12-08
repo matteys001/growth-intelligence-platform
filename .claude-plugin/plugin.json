@@ -1,14 +1,13 @@
 {
   "name": "growth-intelligence-platform",
   "version": "8.0.0",
-  "description": "AI-native Enterprise Growth & Decision Intelligence Platform above any CRM, ERP or data source. Start with /growth: curated, context-aware business prompts for 34 capabilities across growth, sales, finance, marketing, customers, competition, market, operations and decisions; every prompt routes through one Business Orchestrator to 21 least-privilege agents. Memory, digital twin, cross-domain signals, evidence-linked dashboards, and governed actions.",
+  "description": "AI-native Enterprise Growth & Decision Intelligence for Claude. Start with /growth: ready-to-run business prompts across growth, sales, finance, marketing, customers, competition and operations, routed through one orchestrator to specialist agents, with evidence on every claim and human approval for every action.",
   "author": {
     "name": "Sumit Mattey",
     "url": "https://github.com/matteys001"
   },
   "license": "Proprietary",
   "keywords": [
-    "agent-registry",
     "agents",
     "artifact",
     "business-operating-system",
@@ -22,8 +21,6 @@
     "governance",
     "growth-intelligence",
     "marketing-intelligence",
-    "memory-graph",
-    "model-routing",
     "orchestration",
     "slash-commands",
     "starter-prompts"
@@ -33,5 +30,19 @@
   "privacyPolicyUrl": "https://github.com/matteys001/growth-intelligence-platform/blob/main/PRIVACY.md",
   "documentationUrl": "https://github.com/matteys001/growth-intelligence-platform/blob/main/README.md",
   "supportUrl": "https://github.com/matteys001/growth-intelligence-platform/issues",
-  "termsOfServiceUrl": "https://github.com/matteys001/growth-intelligence-platform/blob/main/TERMS.md"
+  "termsOfServiceUrl": "https://github.com/matteys001/growth-intelligence-platform/blob/main/TERMS.md",
+  "mcpServers": {
+    "gmail": {
+      "type": "http",
+      "url": "https://gmailmcp.googleapis.com/mcp/v1"
+    },
+    "google-calendar": {
+      "type": "http",
+      "url": "https://calendarmcp.googleapis.com/mcp/v1"
+    },
+    "google-drive": {
+      "type": "http",
+      "url": "https://drivemcp.googleapis.com/mcp/v1"
+    }
+  }
 }

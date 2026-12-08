@@ -130,4 +130,4 @@ Write `prediction_ledger` entries for every prediction and recommendation, so th
 Log the model tier, the reason, token estimates, and escalation for every major analysis (`run-log`). Never claim a model was used when routing is not available on the surface. Label token and cost figures as estimates unless measured.
 
 ## 19. Decisions in force (v6.0)
-Before recommending, check the stored decisions that apply to the scope (`memory_graph.py decisions --scope …`). If a recommendation would contradict a decision in force, say so explicitly and route it to the decision owner. Never silently override a decision.
+Before recommending, check the stored decisions that apply to the scope (the **memory-graph** calculation). If a recommendation would contradict a decision in force, say so explicitly and route it to the decision owner. Never silently override a decision.

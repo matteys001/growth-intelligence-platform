@@ -1,16 +1,13 @@
 ---
 description: "Growth Opportunities: Find, explain and prioritize where to grow."
-argument-hint: "[request or account]"
 ---
 Growth Intelligence request · capability: **Growth Opportunities**
 
 Request: $ARGUMENTS
 
-How to handle this (do not answer from this file; it only routes):
-1. If the request above is empty, or is only an account, company or opportunity name, show this capability's starter prompts:
-   run the plugin's `scripts/prompt_engine.py menu --capability opportunities` (add `--account <name>` when one is known
-   and `--persona <persona>` when the user's role is known). Show the six prompts in business language, as a numbered list or,
-   where the surface supports it, as tappable options; offer "More prompts". Never show internal names. Run the one the user picks.
-2. Otherwise, handle the request with the **business-orchestrator** skill exactly as if it had been typed, passing this
-   capability to the planner: `agent_planner.py "<request>" --capability opportunities`. The same agents, evidence rules, governance,
-   approvals and memory apply. Nothing in this command changes what the platform may do.
+How to handle this (this file only routes; do not answer from it):
+1. If the request is empty, or only names an account, company or opportunity, show the six prompts for
+   **Growth Opportunities** from the **growth-discovery** skill's prompt catalog, with the name inserted where it fits.
+   Offer "More prompts", and run the one the user picks.
+2. Otherwise, handle the request with the **business-orchestrator** skill exactly as if it had been typed, for the
+   capability **Growth Opportunities**. The same evidence rules, governance and approvals apply.

@@ -1,21 +1,19 @@
 ---
-name: marketing-intelligence
-description: Marketing Intelligence — turns raw marketing signals (email, web, webinars, events, intent data, executive briefings, campaigns) into account-level commercial intelligence — engagement change, executive engagement, buying-intent surges, campaign-to-account and campaign-to-opportunity influence (always labelled correlation unless tested), and evidence-backed commercial hypotheses — adapting to B2B accounts, B2C segments or B2B2C partners. Use for "what is marketing telling us", "is this account engaging", "which campaigns influenced this deal", "any buying intent", or when an account plan or opportunity needs marketing evidence.
+name: "marketing-intelligence"
+description: "Marketing Intelligence — turns raw marketing signals (email, web, webinars, events, intent data, executive briefings, campaigns) into account-level commercial intelligence — engagement change, executive engagement, buying-intent surges, campaign-to-account and campaign-to-opportunity influence (always labelled correlation unless tested), and evidence-backed commercial hypotheses — adapting to B2B accounts, B2C segments or B2B2C partners. Use for \"what is marketing telling us\", \"is this account engaging\", \"which campaigns influenced this deal\", \"any buying intent\", or when an account plan or opportunity needs marketing evidence."
 ---
-
-> Shared scripts and references live at the plugin root: `../../scripts/` and `../../references/` from this skill's folder.
-
-
 # Marketing Intelligence
+
+> **Directory Edition.** This edition ships instructions only, with no bundled scripts. Where a step names a calculation (for example *the deal-risk-model calculation*), do it in code with your own code-execution tool, never in your head, using the inputs, formulas and rules in this skill and its references, and show the inputs and formula with every number. If no code tool is available, say so and give the method and inputs instead of a number. Keep Business Memory (facts, decisions, predictions, outcomes) in a JSON file in the user's working folder only when the user agrees; never invent a value that is missing.
 
 Version 7.1 · Used by the **marketing-intelligence-agent** (and the orchestrator, opportunity, and customer-growth flows)
 
 ## Operating instructions
 1. **Load context.** The Business Context Profile gives the business model: B2B → accounts; B2C → segments; B2B2C → partners plus end-consumer demand. Recall the previous `AccountEngagement` from memory for the delta.
 2. **Run the engine (T0):**
-   `python ../../scripts/marketing_signals.py --signals s.json [--contacts c.json] [--opportunities o.json] [--campaigns m.json] [--initiatives i.json] --model <B2B|B2C|B2B2C> --asof <date> --memory-db <db> --out mk.json`
+   the **marketing-signals** calculation
 3. **Interpret (T2).** Explain the material engagement changes, who is engaging (by role), and whether intent is surging. Only the hypotheses the engine produced may be presented as hypotheses.
-4. **Hand off.** Pass the output to `growth-signal-orchestrator` (`cross_domain_correlator.py --marketing mk.json`) for pattern P1 and compound patterns.
+4. **Hand off.** Pass the output to `growth-signal-orchestrator` (the **cross-domain-correlator** calculation) for pattern P1 and compound patterns.
 
 ## Input schema (signal)
 `account_id` (or `segment` / `partner_id`), `occurred_at` (ISO), `type`, `source` are **required**. Optional: `signal_id, contact_id, contact_role, campaign_id, topic, channel`. Supporting files: contacts `{contact_id, role}`, opportunities `{opportunity_id, account_id, created_at, amount}`, campaigns `{campaign_id, name, experiment:{holdout_lift, source}}`, initiatives `{initiative_id, account_id, topic, source}`.
@@ -32,7 +30,7 @@ Version 7.1 · Used by the **marketing-intelligence-agent** (and the orchestrato
 - `claims[]`: typed claims for the evidence validator.
 - `memory`: what was stored.
 
-## Signal taxonomy (`references/signal-taxonomy.md`)
+## Signal taxonomy (*signal taxonomy* guidance (full edition))
 | Category | Types |
 |---|---|
 | awareness | ad_impression, website_visit, social_engagement |
@@ -52,10 +50,10 @@ Synonyms are mapped. Unknown types are kept as `unclassified` (weight 0) and rep
 - **Campaign influence** is `CORRELATION`, and becomes `CAUSAL_ESTIMATE` only with a holdout result.
 
 ## Evidence requirements
-Every claim cites signal ids or sources. Attribution never uses causal verbs ("drove", "caused") unless it is backed by an experiment. `evidence_validator.py claims` rejects unknown campaign or signal ids as fabricated activity.
+Every claim cites signal ids or sources. Attribution never uses causal verbs ("drove", "caused") unless it is backed by an experiment. the **evidence-validator** calculation rejects unknown campaign or signal ids as fabricated activity.
 
 ## Memory behavior
-Persists `MarketingSignal` (each normalized signal), `AccountEngagement` (per unit, per run), and `CampaignInfluence` (per campaign–opportunity pair), all tenant-scoped and queryable by account, time, and opportunity (`memory_graph.py obj-query`).
+Persists `MarketingSignal` (each normalized signal), `AccountEngagement` (per unit, per run), and `CampaignInfluence` (per campaign–opportunity pair), all tenant-scoped and queryable by account, time, and opportunity (the **memory-graph** calculation).
 
 ## Escalation rules
 - Budget or attribution decisions, or influence over $1M → T3.
